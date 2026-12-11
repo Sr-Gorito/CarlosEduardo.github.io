@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Carlos &amp; Larissa</title>
+  <meta name="claude:viewport-fit-sides" content="cover" />
+  <meta name="description"
+    content="Convite de casamento de Carlos e Larissa: data, local, confirmação de presença e lista de presentes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" />
+  <!-- Bootstrap 5.3.9: fornece classes prontas para organização, botões e formulários. -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Cabeçalho com os atalhos para as partes do convite. -->
+  <header class="top">
+    <div class="container wrap top-in d-flex align-items-center">
+      <a class="mono" href="#inicio" aria-label="Início"><span data-bind="inicialNoivo">C</span><i>&amp;</i><span
+          data-bind="inicialNoiva">L</span></a>
+      <nav class="nav" aria-label="Seções">
+        <ul class="list-unstyled">
+          <li><a href="#historia">Nossa história</a></li>
+          <li><a href="#cerimonia">Cerimônia</a></li>
+          <li><a href="#informacoes">Informações</a></li>
+          <li><a href="#presentes">Presentes</a></li>
+        </ul>
+      </nav>
+      <a class="btn convite-btn" href="#confirmar">Confirmar presença</a>
+    </div>
+  </header>
+
+  <!-- Conteúdo principal do convite. -->
+  <main>
+    <section class="hero text-center" id="inicio">
+      <div class="container wrap hero-in">
+        <svg class="rings" viewBox="24 7 112 76" aria-hidden="true">
+          <circle class="r1" cx="62" cy="45" r="34" pathLength="100" />
+          <circle class="r2" cx="98" cy="45" r="34" pathLength="100" />
+          <g class="over">
+            <path class="gap" d="M75.83 13.94A34 34 0 0 1 83.85 18.95" />
+            <path class="r1" d="M73.63 13.05A34 34 0 0 1 85.62 20.54" />
+          </g>
+        </svg>
+        <div class="hero-text">
+          <p class="eyebrow">Vamos nos casar</p>
+          <h1 class="names">
+            <span data-bind="noivo">Carlos</span><span class="amp">&amp;</span><span data-bind="noiva">Larissa</span>
+          </h1>
+          <p class="hero-date" data-bind="dataLonga"></p>
+          <p class="hero-place" data-bind="cidade"></p>
+          <div class="countdown" id="countdown" aria-label="Contagem regressiva">
+            <div>
+              <span class="cd-num" id="cd-d">0</span><span class="cd-lbl">dias</span>
+            </div>
+            <div>
+              <span class="cd-num" id="cd-h">00</span><span class="cd-lbl">horas</span>
+            </div>
+            <div>
+              <span class="cd-num" id="cd-m">00</span><span class="cd-lbl">min</span>
+            </div>
+            <div>
+              <span class="cd-num" id="cd-s">00</span><span class="cd-lbl">seg</span>
+            </div>
+          </div>
+          <p class="cd-done" id="cd-done" hidden>Chegou o grande dia.</p>
+          <div class="hero-cta d-flex flex-wrap justify-content-center gap-3">
+            <a class="btn convite-btn" href="#confirmar">Confirmar presença</a>
+            <a class="btn convite-btn ghost" href="#presentes">Lista de presentes</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="historia">
+      <div class="container wrap section-in">
+        <div class="section-head">
+          <p class="eyebrow">Um capítulo novo</p>
+          <h2>Nossa história</h2>
+        </div>
+        <div class="prose">
+          <p class="lead">
+            Para aqueles que sabem como a gente começou, sempre soube que isso iria acontecer.
+            Desde do ultimo ano do ensino medio estamos juntos, unidos.
+            E pensar que foi uma simples atividade no Quiz que fez a gente se conhecer, conversar
+            Enfim, hoje nos convidamos vcs para o nosso casamento
+          </p>
+          <p>
+            Preparamos este espaço com tudo o que vc precisa saber sobre o
+            grande dia. Confirme sua presença, veja os detalhes da cerimônia
+            e, se quiser, escolha um presente (Tem ate Pix kkk).
+          </p>
+          <p class="sign">Com amor, <span data-bind="casal"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cerimonia">
+      <div class="container wrap section-in">
+        <div class="section-head">
+          <p class="eyebrow">O grande dia</p>
+          <h2>Cerimônia e recepção</h2>
+          <p class="sub" data-bind="dataLonga"></p>
+        </div>
+        <div>
+          <div class="events">
+            <article class="event">
+              <p class="eyebrow">Cerimônia</p>
+              <p class="event-time" data-bind="cerimonia.hora"></p>
+              <h3 data-bind="cerimonia.local"></h3>
+              <p class="addr" data-bind="cerimonia.endereco"></p>
+              <a class="link" id="map-cerimonia" href="https://www.google.com/maps" target="_blank" rel="noopener">Ver
+                no mapa ↗</a>
+            </article>
+            <article class="event rec">
+              <p class="eyebrow">Recepção</p>
+              <p class="event-time" data-bind="recepcao.hora"></p>
+              <h3 data-bind="recepcao.local"></h3>
+              <p class="addr" data-bind="recepcao.endereco"></p>
+              <a class="link" id="map-recepcao" href="https://www.google.com/maps" target="_blank" rel="noopener">Ver no
+                mapa ↗</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="informacoes">
+      <div class="container wrap section-in">
+        <div class="section-head">
+          <p class="eyebrow">Para você se organizar</p>
+          <h2>Informações</h2>
+        </div>
+        <dl class="info">
+          <div>
+            <dt>Traje</dt>
+            <dd>
+              <span data-bind="traje"></span><small>Pedimos que o branco fique para a noiva.</small>
+            </dd>
+          </div>
+          <div>
+            <dt>Chegada</dt>
+            <dd>
+              30 minutos antes<small>A cerimônia começa às
+                <span data-bind="cerimonia.hora"></span>.</small>
+            </dd>
+          </div>
+          <div>
+            <dt>Confirmação</dt>
+            <dd>
+              Até <span data-bind="prazo"></span><small>Assim conseguimos organizar tudo com carinho.</small>
+            </dd>
+          </div>
+          <div>
+            <dt>Dúvidas</dt>
+            <dd>
+              Fale com o Noivo<small>WhatsApp <span data-bind="whatsapp"></span></small>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section alt" id="confirmar">
+      <div class="container wrap section-in">
+        <div class="section-head stick">
+          <p class="eyebrow">RSVP</p>
+          <h2>Confirme sua presença</h2>
+          <p class="sub">
+            Responda até <span data-bind="prazo"></span>. Ao enviar,
+            preparamos uma mensagem no WhatsApp para você mandar aos noivos.
+          </p>
+        </div>
+
+        <div>
+          <form class="form" id="rsvp" novalidate>
+            <div class="field full">
+              <label for="r-nome">Nome completo</label>
+              <input class="form-control input" id="r-nome" name="nome" type="text" autocomplete="name"
+                placeholder="Para pormos na lista" aria-describedby="r-nome-err" />
+              <p class="err" id="r-nome-err" hidden>
+                Escreva seu nome para os noivos saberem quem confirmou.
+              </p>
+            </div>
+
+            <fieldset class="field full" aria-describedby="r-pres-err">
+              <legend>Você vai?</legend>
+              <div class="choice">
+                <label><input type="radio" name="presenca" value="sim" id="r-sim" />
+                  Sim, estarei lá</label>
+                <label><input type="radio" name="presenca" value="nao" id="r-nao" />
+                  Não poderei ir</label>
+              </div>
+              <p class="err" id="r-pres-err" hidden>
+                Escolha uma das opções.
+              </p>
+            </fieldset>
+
+            <div class="field full">
+              <label for="r-msg">Recado para os noivos
+                <span class="opt">(opcional)</span></label>
+              <textarea class="form-control input" id="r-msg" name="mensagem"
+                placeholder="Deixe um carinho para Carlos e Larissa"></textarea>
+            </div>
+
+            <div class="form-foot full">
+              <button class="btn convite-btn" type="submit">Confirmar presença</button>
+              <span class="hint">Vc vai ser redirecionado para o WhatsApp.</span>
+            </div>
+          </form>
+
+          <div class="done" id="rsvp-done" hidden aria-live="polite">
+            <p class="eyebrow">Falta só um passo</p>
+            <h3 id="done-title">Envie sua resposta pelo WhatsApp</h3>
+            <pre class="msg" id="rsvp-preview"></pre>
+            <div class="actions d-flex flex-wrap gap-2">
+              <a class="btn convite-btn" id="rsvp-wa" href="https://wa.me/" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+              <button class="btn convite-btn ghost" type="button" id="rsvp-copy">
+                Copiar mensagem
+              </button>
+              <button class="btn convite-btn text" type="button" id="rsvp-edit">
+                Editar resposta
+              </button>
+            </div>
+            <p class="hint">
+              Se o WhatsApp não abrir, copie a mensagem e envie para
+              <span data-bind="whatsapp"></span>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="presentes">
+      <div class="container wrap section-in full">
+        <div class="gift-top">
+          <div class="section-head">
+            <p class="eyebrow">Com carinho</p>
+            <h2>Lista de presentes</h2>
+            <p class="sub">
+              Sua presença já é o nosso maior presente. Se quiser nos mimar,
+              escolha uma cota abaixo. O valor chega até nós pelo Pix e vira
+              um momento da lua de mel ou um item da casa nova.
+            </p>
+          </div>
+          <div class="chips" role="group" aria-label="Filtrar presentes">
+            <button class="chip" type="button" data-filter="todos" aria-pressed="true">
+              Todos
+            </button>
+            <button class="chip" type="button" data-filter="casa" aria-pressed="false">
+              Casa nova
+            </button>
+          </div>
+        </div>
+
+        <ul class="gifts" id="gifts">
+          <!-- Este modelo mostra como será cada cartão de presente. -->
+          <template id="gift-template">
+            <li class="gift" data-cat="">
+              <p class="gift-cat">Casa nova</p>
+              <h3 class="gift-name"></h3>
+              <p class="gift-desc"></p>
+              <div class="gift-foot">
+                <span class="price"></span>
+                <button class="btn convite-btn ghost sm" type="button" data-gift="">Presentear</button>
+              </div>
+            </li>
+          </template>
+        </ul>
+
+        <div class="free">
+          <div class="free-text">
+            <h3>Prefere escolher o valor?</h3>
+            <p class="small">
+              Envie qualquer quantia pela chave Pix dos noivos.
+            </p>
+            <div class="keyline d-flex flex-wrap align-items-center gap-2">
+              <code class="key" data-bind="pixChave"></code>
+              <button class="btn convite-btn text sm" type="button" data-copy="chave">
+                Copiar chave Pix Noivo
+              </button>
+              <button class="btn convite-btn text sm" type="button" data-copy="chave">
+                Copiar chave Pix Noiva
+              </button>
+            </div>
+          </div>
+          <button class="btn convite-btn" type="button" id="free-btn">
+            Presentear com valor livre
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé com os nomes e a data. -->
+  <footer class="foot">
+    <div class="container wrap foot-in">
+      <svg class="rings" viewBox="24 7 112 76" aria-hidden="true">
+        <circle class="r1" cx="62" cy="45" r="34" />
+        <circle class="r2" cx="98" cy="45" r="34" />
+        <path class="gap" d="M75.83 13.94A34 34 0 0 1 83.85 18.95" />
+        <path class="r1" d="M73.63 13.05A34 34 0 0 1 85.62 20.54" />
+      </svg>
+      <p class="foot-names" data-bind="casal"></p>
+      <p class="foot-date" data-bind="dataCurta"></p>
+    </div>
+  </footer>
+
+  <!-- Janela que aparece quando alguém escolhe um presente. -->
+  <dialog id="gift-dlg" aria-labelledby="dlg-title">
+    <div class="dlg">
+      <div class="dlg-head">
+        <div>
+          <p class="eyebrow" id="dlg-cat"></p>
+          <h3 id="dlg-title"></h3>
+        </div>
+        <button class="x" type="button" id="dlg-close" aria-label="Fechar">
+          ×
+        </button>
+      </div>
+
+      <p class="amount" id="dlg-amount"></p>
+      <div class="amount-free" id="dlg-amount-free" hidden>
+        <span>R$</span>
+        <input class="form-control input" id="dlg-valor" type="text" inputmode="decimal" placeholder="100,00"
+          aria-label="Valor do presente em reais" />
+      </div>
+
+      <!--100% IA (DAQUI PRA BAIXO) -->
+      <div class="step">
+        <p class="step-title">1. Faça o Pix</p>
+        <div class="pix-box">
+          <div class="qr" id="dlg-qr" hidden></div>
+          <div class="pix-info">
+            <button class="btn convite-btn sm" type="button" id="dlg-copia-cola">
+              Copiar Pix copia e cola
+            </button>
+            <p class="small">
+              No app do banco, escolha Pix copia e cola e cole o código. O
+              valor já vem preenchido.
+            </p>
+            <div class="keyline d-flex flex-wrap align-items-center gap-2">
+              <code class="key" data-bind="pixChave"></code>
+              <button class="btn convite-btn text sm" type="button" data-copy="chave">
+                Copiar chave
+              </button>
+            </div>
+            <p class="small">
+              Titular: <span data-bind="pixTitular"></span> ·
+              <span data-bind="pixBanco"></span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <p class="step-title">2. Avise os noivos</p>
+        <div class="field">
+          <label for="dlg-nome">Seu nome</label>
+          <input class="form-control input" id="dlg-nome" type="text" autocomplete="name" aria-describedby="dlg-nome-err" />
+          <p class="err" id="dlg-nome-err" hidden>
+            Escreva seu nome para os noivos saberem de quem é o presente.
+          </p>
+        </div>
+        <div class="field">
+          <label for="dlg-msg">Recado <span class="opt">(opcional)</span></label>
+          <input class="form-control input" id="dlg-msg" type="text" placeholder="Felicidades ao casal!" />
+        </div>
+        <a class="btn convite-btn ghost" id="dlg-wa" href="https://wa.me/" target="_blank" rel="noopener">Avisar pelo WhatsApp</a>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- JavaScript do Bootstrap: ativa recursos interativos da biblioteca, caso sejam usados. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <!-- Biblioteca pronta usada somente para desenhar o QR Code do Pix. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
